@@ -11,9 +11,16 @@ https://docs.djangoproject.com/en/5.0/ref/settings/
 """
 
 from pathlib import Path
+from a_core import utils
+
+IS_LOCAL = utils.get_secret("IS_LOCAL")
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
-BASE_DIR = Path(__file__).resolve().parent.parent
+if IS_LOCAL:
+    # For local settings
+    BASE_DIR = Path(__file__).resolve().parent.parent.parent
+else:
+    BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 # Project title displayed in the header
@@ -21,10 +28,13 @@ PROJECT_TITLE = "Real-Time Chat"
 
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "87-ca$)u(1(jiruafrvr9cptdqukrghi69@-ft0w#i(aepb%u7"
+SECRET_KEY = utils.get_secret("SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+if utils.get_secret("ENVIRON") == "development":
+    DEBUG = True
+else:
+    DEBUG = False
 
 ALLOWED_HOSTS = ['localhost', '127.0.0.1', '*']
 
@@ -157,3 +167,4 @@ LOGIN_REDIRECT_URL = '/'
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 ACCOUNT_LOGIN_METHODS = {'email', 'username'}
 ACCOUNT_SIGNUP_FIELDS = ['email*', 'username*', 'password1*', 'password2*']
+TESTING = False

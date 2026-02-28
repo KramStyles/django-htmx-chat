@@ -30,8 +30,9 @@ urlpatterns = [
 ]
 
 # Only used when DEBUG=True, whitenoise can serve files when DEBUG=False
-if settings.DEBUG:
+if settings.DEBUG and not settings.TESTING:
+    from debug_toolbar.toolbar import debug_toolbar_urls
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
     urlpatterns += [
         path("__reload__/", include("django_browser_reload.urls")),
-    ]
+    ] + debug_toolbar_urls()
