@@ -8,5 +8,10 @@ class ChatMessageCreateForm(forms.ModelForm):
         model = GroupMessage
         fields = ["body"]
         widgets = {
-            # "body":
+            "body": forms.TextInput(attrs={
+                "placeholder": "Add message...",
+                "class": "p-4 text-black",
+                "maxlength": "300",
+                "autofocus": True
+            })
         }
