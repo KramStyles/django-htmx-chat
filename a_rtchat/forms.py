@@ -12,6 +12,7 @@ class ChatMessageCreateForm(forms.ModelForm):
                 "placeholder": "Add message...",
                 "class": "p-4 text-black",
                 "maxlength": "300",
+                "autocomplete": "off",
                 "autofocus": True
             })
         }

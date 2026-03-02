@@ -32,7 +32,15 @@ class GroupChatCreateView(LoginRequiredMixin, CreateView):
         group = ChatGroup.objects.get(pk=pk)
         form.instance.author = self.request.user
         form.instance.group = group
-        return super().form_valid(form)
+        message = form.save()
+
+        # Check if the request is from HTMX
+        if self.request.headers.get('HX-REQUEST'):
+            # Return only the new snippet
+            page = "partials/message_snippet.html"
+            return render(self.request, page, {"message": message})
+
+        return reverse("chats", kwargs={"pk": str(self.kwargs.get("pk"))})
 
     def get_success_url(self):
         return reverse("chats", kwargs={"pk": str(self.kwargs.get("pk"))})
